@@ -14,6 +14,7 @@
     { "source": "/download/mac-intel", "destination": "https://github.com/hardawayhealth25-gif/healthy-faith-study-releases/releases/latest/download/HealthyFaithStudy-Mac-Intel.dmg", "permanent": false },
     { "source": "/download/windows", "destination": "https://apps.microsoft.com/detail/9NBRM8BNFCKN?cid=hfd_short", "permanent": false },
     { "source": "/desktop", "destination": "/download", "permanent": false },
+    { "source": "/fdb/join", "destination": "/join", "permanent": false },
     { "source": "/bible", "destination": "https://play.google.com/store/apps/details?id=com.healthyone.faithdailybible", "permanent": false }
   ],
   "headers": [

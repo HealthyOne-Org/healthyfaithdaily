@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Join a Bible challenge — Faith Daily Bible</title>
+<meta name="description" content="You have been invited to a Bible reading challenge in Faith Daily Bible. Get the free app and join with the code.">
+<meta name="robots" content="noindex">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+/* Healthy Faith tokens — docs/design-system.md. Paper, ink, one warm accent. */
+:root{
+  --bg-page:#FAF6F0; --bg-card:#FFFFFF; --bg-muted:#F2ECE2;
+  --ink-primary:#1F1A15; --ink-secondary:#6B6258; --ink-tertiary:#A39A8E;
+  --rule:#E9E1D3; --accent:#B8603C; --accent-ink:#FFFFFF;
+  --shadow:0 1px 2px rgba(31,26,21,.04),0 12px 32px rgba(31,26,21,.07);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg-page:#1A1714; --bg-card:#241F1A; --bg-muted:#2E2822;
+    --ink-primary:#F0E8DC; --ink-secondary:#B8AEA0; --ink-tertiary:#7A7164;
+    --rule:#3A332C; --accent:#D87A5C; --accent-ink:#1A1714;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.35);
+  }
+}
+
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  background:var(--bg-page); color:var(--ink-primary);
+  line-height:1.6; -webkit-font-smoothing:antialiased;
+  min-height:100vh; display:flex; align-items:center; justify-content:center;
+  padding:1.5rem;
+}
+
+.card{
+  width:100%; max-width:29rem; background:var(--bg-card);
+  border:1px solid var(--rule); border-radius:26px;
+  box-shadow:var(--shadow); padding:2.75rem 2rem 2rem;
+}
+
+.brand{
+  display:flex; align-items:center; justify-content:center; gap:.6rem;
+  font-size:.75rem; font-weight:600; letter-spacing:.18em;
+  color:var(--ink-tertiary); text-transform:uppercase; margin-bottom:2.25rem;
+}
+.brand svg{width:22px;height:22px;fill:var(--accent);flex:none}
+
+.eyebrow{
+  font-size:.7rem; font-weight:600; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--accent); text-align:center;
+  margin-bottom:.75rem;
+}
+h1{
+  font-family:'Literata',Georgia,serif; font-weight:400;
+  font-size:2.1rem; line-height:1.2; text-align:center;
+  letter-spacing:-.01em; margin-bottom:.85rem;
+}
+.lede{
+  text-align:center; color:var(--ink-secondary);
+  font-size:1.02rem; margin-bottom:2rem;
+}
+
+.btn{
+  display:block; width:100%; text-align:center; text-decoration:none;
+  font-weight:600; font-size:1.02rem; padding:1.05rem 1.25rem;
+  border-radius:15px; border:1px solid transparent; cursor:pointer;
+  font-family:inherit; transition:transform .12s ease,opacity .12s ease;
+}
+.btn:active{transform:scale(.985)}
+.btn-primary{background:var(--accent); color:var(--accent-ink)}
+.btn-secondary{
+  background:var(--bg-muted); color:var(--ink-primary);
+  border-color:var(--rule); margin-top:.65rem;
+}
+
+.code-block{
+  margin-top:1.5rem; padding:1.1rem; border-radius:15px;
+  background:var(--bg-muted); border:1px solid var(--rule); text-align:center;
+}
+.code-label{
+  font-size:.7rem; font-weight:600; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink-tertiary); margin-bottom:.4rem;
+}
+.code-value{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:1.7rem; font-weight:600; letter-spacing:.16em;
+  color:var(--ink-primary);
+}
+
+.divider{
+  display:flex; align-items:center; gap:.9rem;
+  margin:2rem 0 1.35rem; color:var(--ink-tertiary);
+  font-size:.72rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase;
+}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--rule)}
+
+.stores{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+.store{
+  display:flex; flex-direction:column; align-items:center; gap:.3rem;
+  padding:.95rem .5rem; border-radius:14px; text-decoration:none;
+  background:var(--bg-muted); border:1px solid var(--rule);
+  color:var(--ink-primary); font-size:.95rem; font-weight:600;
+}
+.store span{font-size:.68rem;font-weight:500;color:var(--ink-tertiary)}
+
+.howto{
+  margin-top:1.5rem; padding-top:1.35rem; border-top:1px solid var(--rule);
+  font-size:.87rem; color:var(--ink-secondary);
+}
+.howto strong{color:var(--ink-primary);font-weight:600}
+
+.footer{
+  text-align:center; margin-top:1.5rem;
+  font-size:.75rem; color:var(--ink-tertiary);
+}
+.footer a{color:var(--ink-tertiary)}
+
+@media (max-width:380px){
+  .card{padding:2rem 1.35rem 1.5rem}
+  h1{font-size:1.75rem}
+  .stores{grid-template-columns:1fr}
+}
+</style>
+<style>
+.brand svg{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.code-block{margin:0 0 1.5rem}
+.code-value{font-size:2.3rem}
+.copy{margin-top:.6rem;background:none;border:0;color:var(--accent);font:600 .9rem Inter,sans-serif;cursor:pointer}
+.steps{margin:1.5rem 0 0;padding:1.35rem 0 0 1.2rem;border-top:1px solid var(--rule);font-size:.93rem;color:var(--ink-secondary)}
+.steps li{margin:.35rem 0}
+.steps strong{color:var(--ink-primary);font-weight:600}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c2.5-1.2 5-1.2 9 .8 4-2 6.5-2 9-.8v13c-2.5-1.2-5-1.2-9 .8-4-2-6.5-2-9-.8z"/><path d="M12 6.3v13"/></svg>Faith Daily Bible</div>
+
+  <p class="eyebrow" id="eyebrow">You're invited</p>
+  <h1 id="headline">Join the Bible challenge</h1>
+  <p class="lede" id="lede">Read along with everyone, one passage a day. Free, no ads, no account.</p>
+
+  <div class="code-block" id="code-block" hidden>
+    <div class="code-label">Challenge code</div>
+    <div class="code-value" id="code-value"></div>
+    <button class="copy" id="copy-btn" type="button">Copy code</button>
+  </div>
+
+  <a class="btn btn-primary" id="open-btn" href="#">I have the app: open the challenge</a>
+
+  <div class="divider">Don't have it yet? It's free</div>
+
+  <a class="btn btn-secondary" id="ios-btn" href="https://apps.apple.com/app/id6823939937?ct=challenge_invite">Download on the App Store</a>
+  <a class="btn btn-secondary" id="android-btn" href="https://play.google.com/store/apps/details?id=com.healthyone.faithdailybible&amp;referrer=utm_source%3Dchallenge_invite">Get it on Google Play</a>
+
+  <ol class="steps" id="steps">
+    <li>Install <strong>Faith Daily Bible</strong> (free).</li>
+    <li>Open it and tap <strong>The Way</strong> at the bottom.</li>
+    <li>Tap <strong>Join from a link</strong>.</li>
+    <li>Type the code <strong id="code-inline">above</strong> and tap <strong>Join</strong>.</li>
+  </ol>
+
+  <p class="footer"><a href="https://www.healthyoneapp.com/fdb/privacy">Privacy</a> &middot; <a href="https://www.healthyoneapp.com/terms.html">Terms</a></p>
+</main>
+<script>
+(function () {
+  // Only a code shaped like the share service's (A7K9Q2) is shown or linked.
+  var raw = (new URLSearchParams(window.location.search).get('c') || '').toUpperCase();
+  var code = /^[A-Z0-9]{4,12}$/.test(raw) ? raw : '';
+  var openBtn = document.getElementById('open-btn');
+  var ua = navigator.userAgent || '';
+  // Put this phone's store first.
+  if (/Android/i.test(ua)) {
+    var ios = document.getElementById('ios-btn');
+    ios.parentNode.insertBefore(document.getElementById('android-btn'), ios);
+  }
+  if (!code) {
+    document.getElementById('lede').textContent =
+      'Get Faith Daily Bible free, then ask whoever invited you for the challenge code.';
+    document.getElementById('code-inline').textContent = 'you were given';
+    openBtn.remove();
+    return;
+  }
+  document.getElementById('code-value').textContent = code;
+  document.getElementById('code-inline').textContent = code;
+  document.getElementById('code-block').hidden = false;
+  // The custom scheme reaches the app on both platforms when it is installed.
+  openBtn.href = 'faithdailybible://join?c=' + encodeURIComponent(code);
+  var copyBtn = document.getElementById('copy-btn');
+  copyBtn.addEventListener('click', function () {
+    var done = function () {
+      copyBtn.textContent = 'Copied';
+      setTimeout(function () { copyBtn.textContent = 'Copy code'; }, 2200);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(done, function () {});
+    }
+  });
+})();
+</script>
+</body>
+</html>
