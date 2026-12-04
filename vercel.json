@@ -19,7 +19,8 @@
     { "source": "/es/circles", "destination": "/circles-es", "permanent": false },
     { "source": "/bible", "destination": "/get?s=bible", "permanent": false },
     { "source": "/fdb", "destination": "/get?s=fdb", "permanent": false },
-    { "source": "/get/:s", "destination": "/get?s=:s", "permanent": false }
+    { "source": "/get/:s", "destination": "/get?s=:s", "permanent": false },
+    { "source": "/study/:s", "destination": "/study?s=:s", "permanent": false }
   ],
   "headers": [
     { "source": "/assets/(.*)", "headers": [ { "key": "Cache-Control", "value": "public, max-age=604800" } ] },
