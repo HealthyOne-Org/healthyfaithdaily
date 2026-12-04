@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Healthy Faith</title>
+<meta name="description" content="Healthy Faith: Bible study with word study, sermon notes and reading plans. Dig into the questions from our videos.">
+<link rel="canonical" href="https://www.healthyfaithdaily.com/study">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Healthy Faith: Bible study app">
+<meta property="og:description" content="Dig deeper: word study, sermon notes, reading plans.">
+<meta property="og:image" content="https://www.healthyfaithdaily.com/assets/hf-icon-256.png">
+<meta name="apple-itunes-app" content="app-id=6781374849">
+<link rel="icon" type="image/png" href="/assets/hf-icon-256.png">
+<link rel="apple-touch-icon" href="/assets/hf-icon-256.png">
+<script>
+/* Smart link for Healthy Faith (Chris 12-03): question videos point here; story videos use /get. A phone goes straight to its store; a computer sees both.
+   ?s=yt|tt|ig|fb|... names where the tap came from: App Store Connect sees it as campaign get_<s>, Google Play as
+   utm_source=<s>, PostHog as the source of "get_app_tap". */
+(function () {
+  var q = new URLSearchParams(location.search);
+  var s = (q.get("s") || q.get("utm_source") || "direct").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 20) || "direct";
+  var ua = navigator.userAgent || "";
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var android = /Android/.test(ua);
+  var apple = "https://apps.apple.com/us/app/healthy-faith-bible-study/id6781374849?pt=128318750&mt=8&ct=study_" + s;
+  var play = "https://play.google.com/store/apps/details?id=com.healthyone.healthyfaith&referrer=" +
+             encodeURIComponent("utm_source=" + s + "&utm_medium=social&utm_campaign=study");
+  window.FDB_LINKS = { apple: apple, play: play, source: s, os: ios ? "ios" : android ? "android" : "desktop" };
+  if ((ios || android) && q.get("stay") !== "1") {
+    try {
+      navigator.sendBeacon && navigator.sendBeacon("https://us.i.posthog.com/capture/", JSON.stringify({
+        api_key: "phc_jbeSYaK5OAsl5qbZbnsJYU3N3m5258lEZbVWoLWxPWo", event: "study_app_tap",
+        distinct_id: "anon_" + Math.random().toString(36).slice(2),
+        properties: { source: s, os: window.FDB_LINKS.os, redirect: true, $current_url: location.href }
+      }));
+    } catch (e) {}
+    location.replace(ios ? apple : play);
+  }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF6F0;--card:#FFFFFF;--ink:#1F1A15;--ink2:#6B6258;--rule:#E9E1D3;--accent:#B8603C;
+  --serif:"Literata",Georgia,serif;--sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme: dark){:root{--bg:#1A1714;--card:#241F1A;--ink:#F0E8DC;--ink2:#B8AEA0;--rule:#3A332B}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+main{width:100%;max-width:420px;text-align:center}
+.icon{width:112px;height:112px;border-radius:26px;box-shadow:0 14px 34px rgba(31,26,21,.18)}
+h1{font-family:var(--serif);font-weight:600;font-size:1.9rem;line-height:1.2;margin:22px 0 8px}
+p.lede{color:var(--ink2);font-size:1.02rem;line-height:1.5;margin-bottom:26px}
+.btns{display:flex;flex-direction:column;gap:12px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:15px 18px;border-radius:14px;font-weight:600;font-size:1rem;text-decoration:none;border:1px solid var(--rule);background:var(--card);color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn svg{width:20px;height:20px;flex:none}
+ul{list-style:none;padding:0;margin:26px 0 0;color:var(--ink2);font-size:.92rem;line-height:1.9}
+ul li::before{content:"✓  ";color:var(--accent);font-weight:700}
+.foot{margin-top:28px;font-size:.8rem;color:var(--ink2)}
+.foot a{color:var(--ink2)}
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="/assets/hf-icon-256.png" alt="Healthy Faith app icon" width="112" height="112">
+  <h1>Healthy Faith</h1>
+  <p class="lede">Dig into the questions from our videos: what the original words mean, and what the whole Bible says.</p>
+  <div class="btns">
+    <a class="btn primary" id="apple" href="https://apps.apple.com/us/app/healthy-faith-bible-study/id6781374849?pt=128318750&amp;mt=8&amp;ct=study_direct">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.67zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.09 1.75-.96 2.79 1.02.08 2.05-.52 2.68-1.27z"/></svg>
+      Download on the App Store</a>
+    <a class="btn" id="play" href="https://play.google.com/store/apps/details?id=com.healthyone.healthyfaith">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.2c-.2.2-.3.6-.3 1v17.6c0 .4.1.8.3 1l9.7-9.8L3.6 2.2zm10.7 10.8 2.7 2.7-11.6 6.6 8.9-9.3zm0-2 -8.9-9.3 11.6 6.6-2.7 2.7zm3.7-2.1 3.1 1.8c.9.5.9 1.4 0 1.9l-3.1 1.8-2.9-2.8 2.9-2.7z"/></svg>
+      Get it on Google Play</a>
+  </div>
+  <ul>
+    <li>Word study: the Hebrew and Greek behind each verse</li>
+    <li>Sermon notes and reading plans</li>
+    <li>On iPhone, Android and computer</li>
+  </ul>
+  <p class="foot"><a href="/">healthyfaithdaily.com</a></p>
+</main>
+<script>
+(function () {
+  var L = window.FDB_LINKS; if (!L) return;
+  document.getElementById("apple").href = L.apple;
+  document.getElementById("play").href = L.play;
+  if (L.os === "android") { var b = document.querySelector(".btns"); b.insertBefore(document.getElementById("play"), b.firstChild);
+    document.getElementById("play").classList.add("primary"); document.getElementById("apple").classList.remove("primary"); }
+  function tap(store) { try { navigator.sendBeacon && navigator.sendBeacon("https://us.i.posthog.com/capture/", JSON.stringify({
+    api_key: "phc_jbeSYaK5OAsl5qbZbnsJYU3N3m5258lEZbVWoLWxPWo", event: "study_app_tap", distinct_id: "anon_" + Math.random().toString(36).slice(2),
+    properties: { source: L.source, os: L.os, store: store, redirect: false, $current_url: location.href } })); } catch (e) {} }
+  document.getElementById("apple").addEventListener("click", function () { tap("apple"); });
+  document.getElementById("play").addEventListener("click", function () { tap("play"); });
+})();
+</script>
+</body>
+</html>
