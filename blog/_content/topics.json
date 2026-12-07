@@ -114,7 +114,8 @@
   "topic": "Is masturbation a sin? The Bible never names it directly; say so honestly. Walk through the passages people use (Onan in Genesis 38 is about refusing his duty to his brother's widow, not masturbation), then what Scripture does address: lust (Matthew 5:28), self-control (Galatians 5:22-23), honoring God with the body (1 Corinthians 6:19-20). Show the range of Christian views respectfully. Practical, shame-free next steps.",
   "angle": "Hard-questions lane (scripts/BLOG_PIPELINE.md lane 5): honest, never preachy or shaming, open with a real-life hook, say plainly what the Bible says with exact KJV references (no invented verses), where Christians disagree say so, end with hope and a practical next step + the help resource named in the topic. No graphic detail.",
   "lane": "hard_questions",
-  "image_from": "what-does-selah-mean-in-the-bible"
+  "image_from": "what-does-selah-mean-in-the-bible",
+  "done": "2026-12-07"
  },
  {
   "slug": "christmas-story-details-most-christians-miss",
