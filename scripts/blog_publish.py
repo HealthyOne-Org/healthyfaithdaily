@@ -18,6 +18,9 @@ What it does (idempotent, re-run safe):
 Usage (from the repo root):
   python3 -I scripts/blog_publish.py <slug> [--pexels-key KEY] [--image-from SLUG]
                                             [--date YYYY-MM-DD] [--dry]
+  python3 -I scripts/blog_publish.py <slug> --ping [--dry]
+                       after the push, once the post is live: send its URL to IndexNow
+                       (Bing and others). Never fails the run; --dry sends nothing.
 
 JSON schema (blog/_content/<slug>.json):
   slug, title, description, keywords[], tags[], read_min, excerpt,
@@ -50,6 +53,8 @@ TOPICS = CONTENT / "topics.json"
 SITE = "https://www.healthyfaithdaily.com"
 HOME = ROOT / "index.html"
 AFFILIATES = CONTENT / "affiliate_products.json"
+# IndexNow key. Public by design: the site serves it at /<key>.txt, so keep that file in the repo root.
+INDEXNOW_KEY = "17dcd0a8fc123aef43ca4a34fa844d2c"
 
 REQUIRED = ["slug", "title", "description", "keywords", "tags", "read_min",
             "excerpt", "cta_title", "cta_text", "body_html", "faq", "bottom_line"]
@@ -304,6 +309,29 @@ def mark_topic_done(slug: str, date: dt.date, dry: bool) -> None:
     print(f"  topics.json: {'marked done' if hit else 'slug not in queue (fine)'}")
 
 
+def ping_indexnow(slug: str, dry: bool) -> None:
+    """Send a live post to IndexNow. Reports problems and returns; it must never block publishing."""
+    url, key_url = f"{SITE}/blog/{slug}", f"{SITE}/{INDEXNOW_KEY}.txt"
+    payload = {"host": urllib.parse.urlsplit(SITE).netloc, "key": INDEXNOW_KEY,
+               "keyLocation": key_url, "urlList": [url]}
+    if dry:
+        print(f"  [dry] IndexNow: nothing sent. Would send {json.dumps(payload)}")
+        return
+    headers = {"User-Agent": "healthyfaithdaily-blog/1.0"}
+    try:
+        # urlopen raises on 404, so a post or key file that is not live yet is never sent
+        urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30).close()
+        with urllib.request.urlopen(urllib.request.Request(key_url, headers=headers), timeout=30) as r:
+            if r.read().decode().strip() != INDEXNOW_KEY:
+                raise ValueError("key file on the site does not match")
+        req = urllib.request.Request("https://api.indexnow.org/indexnow", json.dumps(payload).encode(),
+                                     {**headers, "Content-Type": "application/json; charset=utf-8"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            print(f"  IndexNow: sent {url} (HTTP {r.status})")
+    except Exception as e:  # noqa: BLE001
+        print(f"  IndexNow: not sent for {url} ({e}); the post itself is not affected")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("slug")
@@ -311,7 +339,12 @@ def main() -> None:
     ap.add_argument("--image-from")
     ap.add_argument("--date", help="YYYY-MM-DD (default: today, America/New_York)")
     ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--ping", action="store_true", help="only send the live post URL to IndexNow")
     a = ap.parse_args()
+
+    if a.ping:
+        ping_indexnow(a.slug, a.dry)
+        return
 
     src = CONTENT / f"{a.slug}.json"
     if not src.exists():
