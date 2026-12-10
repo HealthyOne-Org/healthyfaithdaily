@@ -7,8 +7,8 @@ not present.
 
 healthyfaithdaily.com is the website for two Bible apps: **Healthy Faith** (study app: KJV +
 Strong's word study you can ask questions of, sermon notes from a recording or YouTube link, guided Scripture
-paths for anxiety/grief/doubt called "The Way", reading plans, prayer journal, circles; Premium $3.99/mo or
-$29.99/yr, 30-day trial) and **Faith Daily Bible** (free Bible, 17 translations English + Spanish, audio,
+paths for anxiety/grief/doubt called "The Way", reading plans, prayer journal, circles; Premium $4.99/mo or
+$39.99/yr, 7-day free trial; reading + recorded Bible audio free) and **Faith Daily Bible** (free Bible, 17 translations English + Spanish, audio,
 verse of the day, plans, no ads, no account). The blog turns Google searches into installs and, secondarily,
 Amazon Associates commissions.
 
