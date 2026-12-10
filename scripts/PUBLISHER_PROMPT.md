@@ -75,6 +75,9 @@ Verify production with real status codes (never `curl -sI | head -1`), up to 6 t
 `curl -s -o /dev/null -w "%{http_code}" https://www.healthyfaithdaily.com/blog/<slug>` → 200;
 `curl -s https://www.healthyfaithdaily.com/blog | grep -c "<slug>"` ≥ 1; the hero image URL → 200.
 
+Only once the post returned 200, tell Bing (IndexNow): `python3 -I scripts/blog_publish.py <slug> --ping`.
+If it says "not sent", the post is still published: add that one line to the report and move on.
+
 ## 6. Log + report
 Append one row to `~/Desktop/HardawayLabs/hf_blog_publish_log.md` (if the append fails, say so and move on):
 `| <YYYY-MM-DD> | <slug> | <words> words | <published live ✅ / pushed, not live yet ⚠️ / failed ❌ + reason> | queue left: N | top pages 28d: <p1>, <p2>, <p3> or n/a | amazon clicks 7d: N (prior M) |`
