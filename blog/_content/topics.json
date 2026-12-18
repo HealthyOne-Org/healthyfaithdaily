@@ -178,12 +178,13 @@
   "done": "2026-12-17"
  },
  {
-  "slug": "news-lesson-6",
-  "keyword": "(choose from the story: what people are searching this week)",
-  "topic": "This week's biggest news story and the biblical lesson in it. Pick the story at write time.",
+  "slug": "what-the-bible-says-about-hate-2026",
+  "keyword": "what does the bible say about hate",
+  "topic": "After the Dec 11, 2026 Milwaukee Islamic Dawah Center attack: what the Bible says about hate, loving neighbors across faiths, fear, and one thing to do.",
   "angle": "Current-events lane (scripts/BLOG_PIPELINE.md lane 6). RESEARCH FIRST with web search: find the news story of the last 7 days that the most people are talking about and searching for, and that has a real biblical lesson. Then RENAME this entry's slug to fit the story (e.g. what-the-bible-says-about-<topic>-2026) before building. Follow every lane 6 rule.",
   "lane": "current_events",
-  "image_from": "what-does-selah-mean-in-the-bible"
+  "image_from": "what-does-selah-mean-in-the-bible",
+  "done": "2026-12-18"
  },
  {
   "slug": "what-does-the-bible-say-about-sex-before-marriage",
