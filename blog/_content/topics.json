@@ -209,7 +209,8 @@
   "topic": "Is gambling a sin? Sports betting apps are everywhere. The Bible doesn't name gambling; walk through the principles: love of money (1 Timothy 6:9-10), contentment (Hebrews 13:5), stewardship (Luke 16:10-11), working for what you have (Proverbs 13:11). Help: 1-800-GAMBLER.",
   "angle": "Hard-questions lane (scripts/BLOG_PIPELINE.md lane 5): honest, never preachy or shaming, open with a real-life hook, say plainly what the Bible says with exact KJV references (no invented verses), where Christians disagree say so, end with hope and a practical next step + the help resource named in the topic. No graphic detail.",
   "lane": "hard_questions",
-  "image_from": "what-does-selah-mean-in-the-bible"
+  "image_from": "what-does-selah-mean-in-the-bible",
+  "done": "2026-12-23"
  },
  {
   "slug": "once-saved-always-saved-views",
