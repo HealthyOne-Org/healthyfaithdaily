@@ -102,6 +102,7 @@ git clone https://github.com/HealthyOne-Org/healthyfaithdaily.git && cd healthyf
 python3 -I scripts/blog_publish.py my-post --pexels-key "$PEXELS_API_KEY"
 git add -A && git commit -m "Blog: my post" && git push origin main
 curl -s -o /dev/null -w "%{http_code}" https://www.healthyfaithdaily.com/blog/my-post   # expect 200
+python3 -I scripts/blog_publish.py my-post --ping   # once live: tells Bing (IndexNow)
 ```
 Vercel deploys `main` automatically (1–2 min).
 
