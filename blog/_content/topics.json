@@ -357,5 +357,14 @@
   "topic": "How to lead a small group Bible study without a seminary degree: a repeatable 45-minute format",
   "angle": "circles",
   "image_from": "bible-verses-for-anxiety-2026"
+ },
+ {
+  "slug": "what-the-bible-says-about-war-2026",
+  "keyword": "what does the bible say about war",
+  "topic": "The Dec 28, 2026 U.S. strike on Cuba: what the Bible says about war, rumours of wars, fear, praying for leaders and enemies, and how Christians differ on just war",
+  "angle": "Current-events lane (scripts/BLOG_PIPELINE.md lane 6). RESEARCH FIRST with web search: find the news story of the last 7 days that the most people are talking about and searching for, and that has a real biblical lesson. Then RENAME this entry's slug to fit the story (e.g. what-the-bible-says-about-<topic>-2026) before building. Follow every lane 6 rule.",
+  "lane": "current_events",
+  "image_from": "shalom-meaning-hebrew-word-study",
+  "done": "2026-12-29"
  }
 ]
